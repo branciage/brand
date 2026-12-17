@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fw-white: #FFFFFF;
+    --fw-stone: #F7F7F6;
+    --fw-surface: #EFEFEF;
+    --fw-slate: #26333B;
+    --fw-slate-dark: #1B242A;
+    --fw-taupe: #4B4A46;
+    --fw-rosewood: #5B2F2C;
+    --fw-cedar: #A4663E;
+    --fw-ink: #181A1C;
+    --fw-muted: #525860;
+    --fw-border: #E2E3E1;
+  }
+
+  html {
+    background-color: var(--fw-stone);
+    color: var(--fw-ink);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--fw-stone);
+    color: var(--fw-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  ::selection {
+    background-color: #26333B;
+    color: #FFFFFF;
+  }
+}
+
+/* Cool architectural shadows & elevation */
+.elev-rest {
+  box-shadow:
+    0 1px 2px rgba(24, 26, 28, 0.05),
+    0 6px 18px -4px rgba(38, 51, 59, 0.07);
+}
+
+.elev-hover {
+  box-shadow:
+    0 2px 6px rgba(24, 26, 28, 0.08),
+    0 16px 32px -10px rgba(38, 51, 59, 0.14);
+}
+
+.elev-float {
+  box-shadow:
+    0 4px 12px rgba(24, 26, 28, 0.1),
+    0 22px 44px -14px rgba(27, 36, 42, 0.22);
+}
+
+/* Subtle architectural surface grain */
+.arch-grain {
+  background-image: radial-gradient(rgba(38, 51, 59, 0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Interactive latch press feel */
+.btn-latch {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-latch:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 6px rgba(24, 26, 28, 0.08),
+    0 10px 20px -8px rgba(38, 51, 59, 0.16);
+}
+
+.btn-latch:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* Rosewood link underline draw */
+.link-draw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #5B2F2C;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Subtle tilt card micro-lift */
+.card-tilt {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.card-tilt:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 6px rgba(24, 26, 28, 0.07),
+    0 14px 28px -10px rgba(38, 51, 59, 0.13);
+}
+
+/* Crisp headline reveal without vertical text slicing */
+.line-clip {
+  display: block;
+}
+
+.line-clip-inner {
+  display: block;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease;
+}
+
+.line-clip-inner[data-revealed="true"] {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Photo architectural gate unmask */
+.gate-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gate-reveal[data-revealed="true"] {
+  clip-path: inset(0 0% 0 0);
+}
+
+.gate-reveal-img {
+  transform: scale(1.045);
+  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gate-reveal[data-revealed="true"] .gate-reveal-img {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .line-clip-inner,
+  .gate-reveal,
+  .gate-reveal-img,
+  .btn-latch,
+  .card-tilt {
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}

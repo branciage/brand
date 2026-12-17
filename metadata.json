@@ -1,0 +1,8 @@
+{
+  "name": "Fenceways Concept Redesign",
+  "description": "Unofficial architectural concept redesign for Fenceways (fenceways.co.uk) — bespoke domestic, commercial and high-security fencing across London, Manchester and the UK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

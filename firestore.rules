@@ -1,0 +1,72 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidFenceType(val) {
+      return val is string && val in [
+        'Western Red Cedar',
+        'Wrought Iron',
+        'Architectural Vinyl',
+        'Ornamental Aluminum',
+        'Chain Link',
+        'Automatic Driveway Gate',
+        'Custom Combination'
+      ];
+    }
+
+    function isValidSource(val) {
+      return val is string && val in [
+        'home_cta',
+        'contact_page',
+        'configurator',
+        'fences_page'
+      ];
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['name', 'phone', 'email', 'zip', 'fenceType', 'message', 'source', 'createdAt'])
+        && data.keys().hasOnly(['name', 'phone', 'email', 'zip', 'fenceType', 'message', 'designSummary', 'source', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 100
+        && data.phone is string
+        && data.phone.size() >= 7
+        && data.phone.size() <= 25
+        && data.phone.matches('^[0-9+()\\-.\\s]{7,25}$')
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 120
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.zip is string
+        && data.zip.size() >= 5
+        && data.zip.size() <= 10
+        && data.zip.matches('^[0-9]{5}(-[0-9]{4})?$')
+        && isValidFenceType(data.fenceType)
+        && data.message is string
+        && data.message.size() <= 1500
+        && (!('designSummary' in data) || (data.designSummary is string && data.designSummary.size() <= 500))
+        && isValidSource(data.source)
+        && data.createdAt == request.time;
+    }
+
+    match /leads/{leadId} {
+      allow create: if isValidId(leadId) && isValidLead(incoming());
+      allow read, update, delete: if false;
+    }
+  }
+}

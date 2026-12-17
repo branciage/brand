@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Estimate Lead",
+      "description": "Homeowner estimate inquiry submitted through the Ironwood Fence & Gate quote form or 3D fence configurator.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the homeowner.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact telephone number.",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^[0-9+()\\-.\\s]{7,25}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Contact email address.",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "zip": {
+          "type": "string",
+          "description": "US 5-digit or ZIP+4 postal code.",
+          "minLength": 5,
+          "maxLength": 10,
+          "pattern": "^[0-9]{5}(-[0-9]{4})?$"
+        },
+        "fenceType": {
+          "type": "string",
+          "description": "Primary fence or gate category selected by the homeowner.",
+          "enum": [
+            "Western Red Cedar",
+            "Wrought Iron",
+            "Architectural Vinyl",
+            "Ornamental Aluminum",
+            "Chain Link",
+            "Automatic Driveway Gate",
+            "Custom Combination"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "description": "Project notes, yard access details, or preferred contact window.",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "designSummary": {
+          "type": "string",
+          "description": "Optional serialized summary from the 3D fence configurator.",
+          "maxLength": 500
+        },
+        "source": {
+          "type": "string",
+          "description": "Page or module where the lead originated.",
+          "enum": [
+            "home_cta",
+            "contact_page",
+            "configurator",
+            "fences_page"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of lead creation."
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "email",
+        "zip",
+        "fenceType",
+        "message",
+        "source",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": {
+        "$ref": "#/entities/Lead"
+      },
+      "description": "Write-only collection storing homeowner estimate requests. Public reads, updates, and deletes are strictly disabled."
+    }
+  }
+}
